@@ -23,7 +23,6 @@ try:
 except ImportError:
     _PPTX_AVAILABLE = False
 
-from sentence_transformers import SentenceTransformer
 
 from database import SessionLocal, EmbeddingCache, Document
 from datetime import datetime
@@ -59,9 +58,10 @@ def get_model():
     global _model
 
     if _model is None:
-        print("Loading embedding model...")
+        from sentence_transformers import SentenceTransformer
+        print("Loading embedding model...", flush=True)
         _model = SentenceTransformer("all-MiniLM-L6-v2")
-        print("Embedding model loaded.")
+        print("Embedding model loaded.", flush=True)
 
     return _model
 
